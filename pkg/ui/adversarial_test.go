@@ -65,19 +65,19 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 		Instances: []jira.InstanceConfig{
 			{
 				ID:       "inst-1",
-				Name:     "Acme",
+				Name:     "acme",
 				BaseURL:  "https://acme.atlassian.net",
-				Email:    "frank@example.com",
+				Email:    "you@example.com",
 				APIToken: "token-acme",
 				JQLQuery: "assignee = currentUser()",
 			},
 			{
 				ID:       "inst-2",
-				Name:     "Sandbox",
-				BaseURL:  "https://example.atlassian.net",
-				Email:    "frank@example.com",
-				APIToken: "token-mock",
-				JQLQuery: "project = MOCK",
+				Name:     "acme DC",
+				BaseURL:  "https://jira.example.com",
+				Email:    "you@example.com",
+				APIToken: "token-dc",
+				JQLQuery: "project = AVN",
 			},
 		},
 	}
@@ -89,24 +89,24 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 
 	// 1. Check loaded initial fields for inst-1
 	view.mu.Lock()
-	if view.nameVal != "Acme" || view.urlVal != "https://acme.atlassian.net" {
-		t.Errorf("expected Acme fields loaded, got name=%q, url=%q", view.nameVal, view.urlVal)
+	if view.nameVal != "acme" || view.urlVal != "https://acme.atlassian.net" {
+		t.Errorf("expected acme fields loaded, got name=%q, url=%q", view.nameVal, view.urlVal)
 	}
 	view.mu.Unlock()
 
-	// 2. Switch to tab index 1 (Sandbox)
+	// 2. Switch to tab index 1 (acme DC)
 	view.mu.Lock()
 	view.saveCurrentInstanceFieldsLocked()
 	view.loadInstanceFieldsLocked(1)
 	view.mu.Unlock()
 
 	view.mu.Lock()
-	if view.nameVal != "Sandbox" || view.urlVal != "https://example.atlassian.net" {
-		t.Errorf("expected Sandbox fields loaded, got name=%q, url=%q", view.nameVal, view.urlVal)
+	if view.nameVal != "acme DC" || view.urlVal != "https://jira.example.com" {
+		t.Errorf("expected acme DC fields loaded, got name=%q, url=%q", view.nameVal, view.urlVal)
 	}
 	view.mu.Unlock()
 
-	// 3. Edit field value for Sandbox
+	// 3. Edit field value for acme DC
 	view.mu.Lock()
 	view.activeField = 1 // Name field
 	view.mu.Unlock()
@@ -118,8 +118,8 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 	}
 
 	view.mu.Lock()
-	if view.nameVal != "Sandbox Server" {
-		t.Errorf("expected nameVal 'Sandbox Server', got %q", view.nameVal)
+	if view.nameVal != "acme DC Server" {
+		t.Errorf("expected nameVal 'acme DC Server', got %q", view.nameVal)
 	}
 	view.saveCurrentInstanceFieldsLocked()
 	view.mu.Unlock()
@@ -129,9 +129,9 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 	view.config.Instances = append(view.config.Instances, jira.InstanceConfig{
 		ID:       "inst-3",
 		Name:     "Sandbox",
-		BaseURL:  "https://example.atlassian.net",
-		Email:    "frank@example.com",
-		APIToken: "token-mock",
+		BaseURL:  "https://sandbox.atlassian.net",
+		Email:    "frank@sandbox.de",
+		APIToken: "token-sandbox",
 	})
 	view.loadInstanceFieldsLocked(2)
 	view.mu.Unlock()

@@ -107,17 +107,17 @@ func BenchmarkFormatBranchNameComplex(b *testing.B) {
 func BenchmarkConfigSaveLoad(b *testing.B) {
 	cfg := Config{
 		Instances: []InstanceConfig{
-			{ID: "inst-1", Name: "Acme", BaseURL: "https://acme.atlassian.net", Email: "f@example.com", APIToken: "token1", JQLQuery: "assignee = currentUser()"},
-			{ID: "inst-2", Name: "Sandbox", BaseURL: "https://example.atlassian.net", Email: "f@example.com", APIToken: "token2", JQLQuery: "project = MOCK"},
-			{ID: "inst-3", Name: "Sandbox", BaseURL: "https://example.atlassian.net", Email: "f@example.com", APIToken: "token3", JQLQuery: "project = MOCK"},
+			{ID: "inst-1", Name: "acme cloud", BaseURL: "https://acme.atlassian.net", Email: "you@example.com", APIToken: "token1", JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC"},
+			{ID: "inst-2", Name: "acme DC", BaseURL: "https://jira.example.com", Email: "you@example.com", APIToken: "token2", JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC"},
+			{ID: "inst-3", Name: "sandbox", BaseURL: "https://sandbox.atlassian.net", Email: "you@example.com", APIToken: "token3", JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC"},
 		},
 		ActiveInstID: "inst-1",
 		BaseURL:      "https://acme.atlassian.net",
-		Email:        "f@example.com",
+		Email:        "you@example.com",
 		APIToken:     "token1",
 		PollInterval: 300,
 		BranchPrefix: "feature/",
-		PinnedKeys:   []string{"AVN-1", "MOCK-2", "MOCK-3"},
+		PinnedKeys:   []string{"AVN-1", "AVN-2", "SBX-3"},
 		DemoMode:     false,
 		DebugMode:    true,
 	}

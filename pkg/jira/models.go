@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// InstanceConfig represents an individual Jira workspace instance (e.g. Acme, Sandbox, Sandbox).
+// InstanceConfig represents an individual Jira workspace instance (e.g. acme cloud, acme DC).
 type InstanceConfig struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
@@ -34,7 +34,7 @@ type Config struct {
 	PollInterval int              `json:"poll_interval"` // Sync frequency in seconds (default: 300 / 5 min)
 	BranchPrefix string           `json:"branch_prefix"` // Git branch prefix (e.g., "feature/")
 	PinnedKeys   []string         `json:"pinned_keys"`   // Pinned issue keys
-	DemoMode     bool             `json:"demo_mode"`     // Mock / demo workflow without live Jira
+	DemoMode     bool             `json:"demo_mode"`     // Mock / demo workflow without live Jira (default: false)
 	DebugMode    bool             `json:"debug_mode"`    // Verbose logging of API requests & auth headers
 }
 
@@ -53,7 +53,7 @@ func (c Config) MaskedAPIToken() string {
 // EnsureInstances ensures at least one valid instance exists from top-level or instances list.
 func (c *Config) EnsureInstances() {
 	if len(c.Instances) == 0 {
-		name := "Acme"
+		name := "acme"
 		if c.BaseURL != "" {
 			name = "Primary"
 		}
@@ -80,7 +80,7 @@ func DefaultConfig() Config {
 		Instances: []InstanceConfig{
 			{
 				ID:       "inst-1",
-				Name:     "Acme",
+				Name:     "acme cloud",
 				BaseURL:  "https://acme.atlassian.net",
 				Email:    "you@example.com",
 				APIToken: "",
@@ -88,8 +88,8 @@ func DefaultConfig() Config {
 			},
 			{
 				ID:       "inst-2",
-				Name:     "Sandbox Server",
-				BaseURL:  "https://example.atlassian.net",
+				Name:     "acme DC",
+				BaseURL:  "https://jira.example.com",
 				Email:    "you@example.com",
 				APIToken: "",
 				JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC",
