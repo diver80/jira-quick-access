@@ -11,7 +11,7 @@ and gives the app a stable identity across updates (needed for the Keychain task
 
 ### API tokens in the macOS Keychain
 Store each instance's API token in the Keychain instead of `~/.jira-quick-access/config.json`
-(service `com.avono.jira-quick-access`, account = instance ID) and migrate existing configs.
+(service `de.diver80.jira-quick-access`, account = instance ID) and migrate existing configs.
 If the Keychain is unavailable or access is denied, keep the token in the file and show an error.
 
 Why it waits: builds are only ad-hoc signed, so macOS treats every release as a different
