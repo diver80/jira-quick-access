@@ -130,7 +130,7 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 		ID:       "inst-3",
 		Name:     "Sandbox",
 		BaseURL:  "https://sandbox.atlassian.net",
-		Email:    "frank@sandbox.de",
+		Email:    "jane@example.com",
 		APIToken: "token-sandbox",
 	})
 	view.loadInstanceFieldsLocked(2)
