@@ -74,6 +74,8 @@ the app (`go run .`) and use what you changed.
 - **One agent leads:** the one the person talks to. It cuts the work into tasks, hands them on, follows each to the end and answers for it.
 - **The roles are kept apart.** No agent holds two of them for the same change.
 - **One GitHub issue, one fresh session, one branch and worktree;** the PR body says `Closes #<n>`. The parts of one feature join its branch.
+- **A change users notice gets a line under `[Unreleased]` in `CHANGELOG.md`** in the same PR; the maintainer turns it into a version
+  at release time.
 - **Fix the cause.** A bug fix comes with a test that failed before it. The same kind of problem twice: change the design. Never skip,
   delete or loosen a test to make it pass. The one exception: a CI skip that names an open issue next to it,
   removed in the PR that closes that issue.
