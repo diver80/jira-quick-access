@@ -18,7 +18,8 @@ Calm, native-looking macOS chrome: a frosted capsule on the edge, pastel ticket 
 explains (fan, magnification, slide-open). Colours, sizes and fonts come from `pkg/ui/theme.go`; reuse what is there before making new
 ones. Check every view you change at rest, fanned and expanded, empty (no tickets, no instance), full (many tickets, long summaries),
 failing (instance unreachable, bad token), with one and several instances, docked left and right, and on a small and a Retina screen.
-Screenshots for the README and the project site live in `docs/screenshots/`. The site (`docs/index.html` English, `docs/de/index.html`
+Screenshots for the README and the project site live in `docs/screenshots/`; take them in demo mode only, never with real
+Jira data (no ticket keys, summaries, site names or emails, not even pixelated). The site (`docs/index.html` English, `docs/de/index.html`
 German, GitHub Pages from `main` `/docs`) states facts from the README; change both together. `docs/og.png` comes from
 `assets/generate_og.go`.
 

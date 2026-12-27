@@ -20,12 +20,12 @@
   <meta property="og:image" content="https://diver80.github.io/jira-quick-access/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jira Quick Access: eine Kapsel und ein Fächer aus Jira-Tickets am Rand eines macOS-Bildschirms">
+  <meta property="og:image:alt" content="App-Symbol von Jira Quick Access mit dem Slogan: Your Jira tickets, at the edge of your screen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jira Quick Access: deine Jira-Tickets am Bildschirmrand deines Macs">
   <meta name="twitter:description" content="Eine native macOS-App, die deine Jira-Tickets an den Bildschirmrand dockt. Jira Cloud und Data Center, Board, Änderungen mit @Erwähnungen, Atlassian-Status. Kostenlos und Open Source (MIT).">
   <meta name="twitter:image" content="https://diver80.github.io/jira-quick-access/og.png">
-  <meta name="twitter:image:alt" content="Jira Quick Access: eine Kapsel und ein Fächer aus Jira-Tickets am Rand eines macOS-Bildschirms">
+  <meta name="twitter:image:alt" content="App-Symbol von Jira Quick Access mit dem Slogan: Your Jira tickets, at the edge of your screen.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +35,6 @@
     "description": "Eine native macOS-App, die deine Jira-Tickets an den Bildschirmrand dockt: auffächern, suchen, ein Ticket in einer eingebetteten Ansicht öffnen, Board, Änderungen mit @Erwähnungen und Atlassian-Status. Jira Cloud und Data Center nebeneinander. Kostenlos und Open Source (MIT).",
     "url": "https://diver80.github.io/jira-quick-access/de/",
     "image": "https://diver80.github.io/jira-quick-access/og.png",
-    "screenshot": "https://diver80.github.io/jira-quick-access/screenshots/expanded.png",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS 12+",
     "softwareVersion": "1.3.3",
@@ -97,7 +96,7 @@
       <div class="container">
         <h2>So funktioniert’s</h2>
         <p class="sub">Drei Zustände am Bildschirmrand. Die App ist immer da und steht nie im Weg.</p>
-        <p class="oldnote"><strong>Ältere Version:</strong> Diese Screenshots stammen etwa von Version 1.0.x (Namen der Instanz verpixelt). Die aktuelle Version sieht weitgehend gleich aus und hat zusätzlich das Board, den Tab „Changes“, Aktionen im Ticketkopf und ein Übersichtssymbol auf der Kapsel.</p>
+        <p class="oldnote"><strong>Die Screenshots werden im Demo-Modus neu gemacht.</strong> Bis dahin zeigt das Bild der Kapsel den Stand von Version 1.0.x; Fächer und geöffnetes Ticket sind gezeichnete Illustrationen. Die aktuelle Version hat zusätzlich das Board, den Tab „Changes“, Aktionen im Ticketkopf und ein Übersichtssymbol auf der Kapsel.</p>
         <div class="states">
           <figure>
             <button type="button" class="zoom" aria-haspopup="dialog"><img src="../screenshots/rest.png" width="160" height="520" alt="Die Kapsel in Ruhe am Bildschirmrand: je Jira-Site ein Leuchtpunkt und die Ticketzahl, mit Statusbalken (Version 1.0.x)"></button>
@@ -106,13 +105,13 @@
             <span class="when">Wann: im Leerlauf</span>
           </figure>
           <figure>
-            <button type="button" class="zoom" aria-haspopup="dialog"><img src="../screenshots/fan.png" width="504" height="1716" loading="lazy" alt="Der Fächer: pastellfarbene Ticket-Tabs am Bildschirmrand, oben ein Suchfeld (Version 1.0.x)"></button>
+            <div class="illus" role="img" aria-label="Illustration, kein Screenshot: pastellfarbene Ticket-Tabs am Bildschirmrand, oben ein Suchfeld"><div class="ill-fan"><span class="s"></span><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div><span class="ill-tag">Illustration</span></div>
             <h3>Fächer</h3>
             <p>Die Ticket-Tabs reihen sich am Rand auf, mit Sofortsuche, Wechsel zwischen den Sites und Vergrößerung beim Überfahren wie im Dock.</p>
             <span class="when">Wann: der Zeiger berührt die Kapsel, oder <kbd>⌥⌘J</kbd></span>
           </figure>
           <figure>
-            <button type="button" class="zoom" aria-haspopup="dialog"><img src="../screenshots/expanded.png" width="1612" height="1302" loading="lazy" alt="Ein geöffnetes Ticket in der eingebetteten WebKit-Ansicht neben dem Fächer (Version 1.0.x)"></button>
+            <div class="illus" role="img" aria-label="Illustration, kein Screenshot: ein geöffnetes Ticket in einem Bereich neben der Spalte der Ticket-Tabs"><div class="ill-exp"><div class="ill-sheet"><i class="h"></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i></div><div class="ill-fan sm"><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div></div><span class="ill-tag">Illustration</span></div>
             <h3>Geöffnet</h3>
             <p>Das Ticket gleitet in einer eingebetteten WebKit-Ansicht auf, ohne Jiras globale Navigation. Du meldest dich dort an wie im Browser (Cookies, SSO); die Ansicht bekommt von der App keine Zugangsdaten.</p>
             <span class="when">Wann: Klick auf einen Tab</span>
@@ -141,10 +140,9 @@
     <section id="screenshots">
       <div class="container">
         <h2>Screenshots</h2>
-        <p class="sub">Ebenfalls von Version 1.0.x. Heute haben die Einstellungen vier Tabs: Jira instances, Application, System und Shortcuts.</p>
-        <div class="shots">
+        <p class="sub">Die Anzeige des Atlassian-Cloud-Status, von Version 1.0.x. Weitere Screenshots entstehen im Demo-Modus, mit ausgedachten Tickets.</p>
+        <div class="shots one">
           <figure><button type="button" class="zoom" aria-haspopup="dialog"><img src="../screenshots/status.png" width="1560" height="1160" loading="lazy" alt="Atlassian-Cloud-Status mit dem Zustand von acht Produkten (Version 1.0.x)"></button><figcaption>Atlassian-Cloud-Status (1.0.x)</figcaption></figure>
-          <figure><button type="button" class="zoom" aria-haspopup="dialog"><img src="../screenshots/settings.png" width="1580" height="1200" loading="lazy" alt="Einstellungen mit dem Formular einer Jira-Instanz, Instanz und Namen verpixelt (Version 1.0.x)"></button><figcaption>Einstellungen, Jira-Instanz (Layout von 1.0.x)</figcaption></figure>
         </div>
       </div>
     </section>

@@ -20,12 +20,12 @@
   <meta property="og:image" content="https://diver80.github.io/jira-quick-access/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jira Quick Access: a capsule and a fan of Jira tickets docked to the edge of a macOS screen">
+  <meta property="og:image:alt" content="Jira Quick Access app icon with the tagline: Your Jira tickets, at the edge of your screen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jira Quick Access: your Jira tickets at the edge of your macOS screen">
   <meta name="twitter:description" content="A native macOS app that docks your Jira tickets to the screen edge. Jira Cloud and Data Center, board, Changes feed with @mentions, Atlassian status. Free and open source (MIT).">
   <meta name="twitter:image" content="https://diver80.github.io/jira-quick-access/og.png">
-  <meta name="twitter:image:alt" content="Jira Quick Access: a capsule and a fan of Jira tickets docked to the edge of a macOS screen">
+  <meta name="twitter:image:alt" content="Jira Quick Access app icon with the tagline: Your Jira tickets, at the edge of your screen.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,6 @@
     "description": "A native macOS app that docks your Jira tickets to the screen edge: fan them out, search, open a ticket in an embedded view, see a board, a Changes feed with @mentions and the Atlassian status. Jira Cloud and Data Center side by side. Free and open source (MIT).",
     "url": "https://diver80.github.io/jira-quick-access/",
     "image": "https://diver80.github.io/jira-quick-access/og.png",
-    "screenshot": "https://diver80.github.io/jira-quick-access/screenshots/expanded.png",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS 12+",
     "softwareVersion": "1.3.3",
@@ -96,7 +95,7 @@
       <div class="container">
         <h2>How it works</h2>
         <p class="sub">Three states on the screen edge. The app is always there and never in the way.</p>
-        <p class="oldnote"><strong>Earlier version:</strong> these screenshots were taken around version 1.0.x (tenant names pixelated). The current version looks much the same and adds the board, the Changes tab, actions in the ticket header and an overview icon on the capsule.</p>
+        <p class="oldnote"><strong>Screenshots are being redone in demo mode.</strong> Until then the capsule is shown as it looked in version 1.0.x, and the fan and the open ticket are drawn illustrations. The current version also has the board, the Changes tab, actions in the ticket header and an overview icon on the capsule.</p>
         <div class="states">
           <figure>
             <button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/rest.png" width="160" height="520" alt="The capsule at rest on the screen edge: one beacon and ticket count per Jira site, with status gauges (version 1.0.x)"></button>
@@ -105,13 +104,13 @@
             <span class="when">When: idle</span>
           </figure>
           <figure>
-            <button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/fan.png" width="504" height="1716" loading="lazy" alt="The fan: pastel ticket tabs shingled down the screen edge with a search field on top (version 1.0.x)"></button>
+            <div class="illus" role="img" aria-label="Illustration, not a screenshot: pastel ticket tabs down the screen edge with a search field on top"><div class="ill-fan"><span class="s"></span><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div><span class="ill-tag">Illustration</span></div>
             <h3>Fan</h3>
             <p>Ticket tabs shingle down the edge, with instant search, switching between sites and Dock-style magnification on hover.</p>
             <span class="when">When: the pointer enters the capsule, or <kbd>⌥⌘J</kbd></span>
           </figure>
           <figure>
-            <button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/expanded.png" width="1612" height="1302" loading="lazy" alt="A ticket pulled open in the embedded WebKit view next to the fan (version 1.0.x)"></button>
+            <div class="illus" role="img" aria-label="Illustration, not a screenshot: a ticket opened in a panel next to the column of ticket tabs"><div class="ill-exp"><div class="ill-sheet"><i class="h"></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i></div><div class="ill-fan sm"><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div></div><span class="ill-tag">Illustration</span></div>
             <h3>Expanded</h3>
             <p>The ticket slides open in an embedded WebKit view, without Jira’s global navigation. You log in there as in a browser (cookies, SSO); the view gets no credentials from the app.</p>
             <span class="when">When: click a tab</span>
@@ -140,10 +139,9 @@
     <section id="screenshots">
       <div class="container">
         <h2>Screenshots</h2>
-        <p class="sub">Also from version 1.0.x. Today the settings have four tabs: Jira instances, Application, System and Shortcuts.</p>
-        <div class="shots">
+        <p class="sub">The Atlassian Cloud status panel, from version 1.0.x. Further screenshots will be made in demo mode, with made-up tickets.</p>
+        <div class="shots one">
           <figure><button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/status.png" width="1560" height="1160" loading="lazy" alt="Atlassian Cloud status panel with the health of eight products (version 1.0.x)"></button><figcaption>Atlassian Cloud status (1.0.x)</figcaption></figure>
-          <figure><button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/settings.png" width="1580" height="1200" loading="lazy" alt="Settings overlay with the Jira instance form, tenant and names pixelated (version 1.0.x)"></button><figcaption>Settings, Jira instance (1.0.x layout)</figcaption></figure>
         </div>
       </div>
     </section>

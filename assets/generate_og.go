@@ -1,19 +1,17 @@
 //go:build ignore
 
 // generate_og composes docs/og.png, the 1200×630 Open Graph / social preview image of the project
-// site, from assets/icon.png and the screenshots docs/screenshots/rest.png and fan.png, with the
-// Inter font that gogpu/ui ships. Run it from the repository root:
+// site, from assets/icon.png only (name, tagline and a large icon) with the Inter font that gogpu/ui
+// ships. It deliberately uses no screenshots, so the image can never show Jira data. Run it from the
+// repository root:
 //
 //	go run assets/generate_og.go "$(go list -m -f '{{.Dir}}' github.com/gogpu/ui)/internal/render/fonts"
-//
-// When the screenshots are replaced, check the crop rectangles below (fanSrc, rSrc).
 package main
 
 import (
 	"image"
 	"image/color"
 	"image/draw"
-	_ "image/jpeg"
 	"image/png"
 	"math"
 	"os"
@@ -127,35 +125,27 @@ func main() {
 		}
 	}
 
-	bg := image.NewRGBA(dst.Bounds())
-	draw.Draw(bg, bg.Bounds(), dst, image.Point{}, draw.Src)
-
-	// Fan: the ticket column of fan.png (x 249..490, from below the header), scaled 1.0, at the right edge.
-	fan := load(filepath.Join(repo, "docs/screenshots/fan.png"))
-	fanSrc := image.Rect(249, 296, 490, 296+700)
-	fx, fy := W-28-fanSrc.Dx(), -10
-	fanRect := image.Rect(fx, fy, fx+fanSrc.Dx(), fy+fanSrc.Dy())
-	shadow(dst, fanRect, 26, 40, .4)
-	draw.Draw(dst, fanRect, fan, fanSrc.Min, draw.Over)
-
-	// Rest capsule: rest.png (x 81..152, y 37..483) masked to its rounded shape, scaled 1.0.
-	rest := load(filepath.Join(repo, "docs/screenshots/rest.png"))
-	rSrc := image.Rect(81, 37, 152, 483)
-	rx, ry := fx-60-rSrc.Dx(), 96
-	rRect := image.Rect(rx, ry, rx+rSrc.Dx(), ry+rSrc.Dy())
-	shadow(dst, rRect, 35, 26, .5)
-	draw.DrawMask(dst, rRect, rest, rSrc.Min, roundMask(rSrc.Dx(), rSrc.Dy(), 35.5), image.Point{}, draw.Over)
-
-	// Fade the fan out at the bottom into the background.
-	for y := H - 150; y < H; y++ {
-		a := smooth(float64(H-150), float64(H), float64(y)) * .92
-		for x := fx - 40; x < W; x++ {
+	// Large app icon on the right with a soft glow and shadow (no screenshots: the image must never show Jira data).
+	icon := load(filepath.Join(repo, "assets/icon.png"))
+	const big = 300
+	bx, by := W-110-big, (H-big)/2
+	for y := 0; y < H; y++ {
+		for x := bx - 200; x < W; x++ {
+			if x < 0 {
+				continue
+			}
+			d := math.Hypot(float64(x-(bx+big/2))/260, float64(y-(by+big/2))/240)
+			a := math.Exp(-d*d*1.6) * .35
 			c := dst.RGBAAt(x, y)
-			b := bg.RGBAAt(x, y)
-			br, bgc, bb := float64(b.R), float64(b.G), float64(b.B)
-			dst.SetRGBA(x, y, color.RGBA{uint8(float64(c.R)*(1-a) + br*a), uint8(float64(c.G)*(1-a) + bgc*a), uint8(float64(c.B)*(1-a) + bb*a), 255})
+			dst.SetRGBA(x, y, color.RGBA{uint8(float64(c.R) + (122-float64(c.R))*a), uint8(float64(c.G) + (162-float64(c.G))*a), uint8(float64(c.B) + (247-float64(c.B))*a), 255})
 		}
 	}
+	bigRect := image.Rect(bx, by, bx+big, by+big)
+	shadow(dst, bigRect.Inset(18), 60, 36, .45)
+	iconBig := image.NewRGBA(image.Rect(0, 0, big, big))
+	xdraw.CatmullRom.Scale(iconBig, iconBig.Bounds(), icon, icon.Bounds(), draw.Over, nil)
+	draw.Draw(dst, bigRect, iconBig, image.Point{}, draw.Over)
+
 	// Accent line on the screen edge.
 	for y := 0; y < H; y++ {
 		t := float64(y) / H
@@ -166,7 +156,6 @@ func main() {
 	}
 
 	// Icon + name.
-	icon := load(filepath.Join(repo, "assets/icon.png"))
 	iconSmall := image.NewRGBA(image.Rect(0, 0, 96, 96))
 	xdraw.CatmullRom.Scale(iconSmall, iconSmall.Bounds(), icon, icon.Bounds(), draw.Over, nil)
 	draw.Draw(dst, image.Rect(66, 80, 162, 176), iconSmall, image.Point{}, draw.Over)
