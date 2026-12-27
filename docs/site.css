@@ -113,6 +113,23 @@ footer .container { display: flex; gap: 18px; flex-wrap: wrap; justify-content: 
 .states h3 { margin: 14px 0 4px; font-size: 1.05rem; }
 .states p { margin: 0; color: var(--text-2); font-size: .93rem; }
 .states .when { display: block; color: var(--muted); font-size: .82rem; margin-top: 6px; }
+.shots.one { grid-template-columns: 1fr; max-width: 760px; }
+/* Drawn illustrations of the fan and an open ticket (not screenshots; real ones follow in demo mode). */
+.illus { position: relative; background: #2b2f3a; border-radius: 10px; height: 360px; display: grid; place-items: center; overflow: hidden; }
+.ill-tag { position: absolute; right: 10px; bottom: 8px; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #9aa0b8; }
+.ill-fan { width: 118px; background: #151a2a; border: 2px solid #d6d9e4; border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.ill-fan .s { height: 18px; border: 1.5px solid #4a7ee0; border-radius: 6px; background: #0f1320; }
+.ill-fan .t { position: relative; height: 38px; border-radius: 9px; border: 1.5px solid rgba(255,255,255,.4); }
+.ill-fan .t::before, .ill-fan .t::after { content: ""; position: absolute; left: 24%; right: 24%; height: 5px; border-radius: 3px; background: rgba(15,17,26,.5); top: 11px; }
+.ill-fan .t::after { left: 32%; right: 32%; top: 22px; background: rgba(15,17,26,.25); }
+.ill-fan .c1 { background: #5f9a8a; } .ill-fan .c2 { background: #a39c5c; } .ill-fan .c3 { background: #6a8cab; } .ill-fan .c4 { background: #8a80aa; } .ill-fan .c5 { background: #a38a80; }
+.ill-exp { display: flex; gap: 10px; align-items: stretch; width: 92%; height: 300px; }
+.ill-sheet { flex: 1; background: #eef0f4; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.ill-sheet i { display: block; height: 8px; border-radius: 4px; background: #c9cdd8; }
+.ill-sheet i:nth-child(3) { width: 85%; } .ill-sheet i:nth-child(4) { width: 70%; } .ill-sheet i:nth-child(7) { width: 60%; }
+.ill-sheet i.h { height: 18px; width: 55%; background: #3a4152; margin-bottom: 6px; }
+.ill-sheet i.g { width: 30%; background: #8c93a6; margin-top: 8px; }
+.ill-fan.sm { width: 92px; flex: none; overflow: hidden; }
 .oldnote { border-left: 3px solid var(--yellow); background: var(--surface); padding: 10px 14px; border-radius: 0 10px 10px 0; color: var(--text-2); font-size: .92rem; margin: 0 0 24px; max-width: 860px; }
 .dl { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; margin-bottom: 18px; }
 .dl .card pre { margin: 12px 0 0; }
