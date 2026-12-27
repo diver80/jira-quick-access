@@ -17,8 +17,8 @@ The entries up to 1.3.3 were reconstructed from the git tags and commit messages
 - OpenFactory setup: `AGENTS.md` and `factory/` describe how the project is built, checked and reviewed.
 
 ### Changed
-- The bundle ID is now `de.diver80.jira-quick-access` (was `com.avono.jira-quick-access`). macOS treats the app as a new app, so
-  *Launch at login* and the notification permission may have to be turned on again.
+- The bundle ID is now `de.diver80.jira-quick-access` (`com.avono.jira-quick-access` was the previous bundle ID). macOS treats
+  the app as a new app, so *Launch at login* and the notification permission may have to be turned on again.
 - README rewritten against the code: the four settings tabs, code layout, platform notes, a Security & privacy section, a Development
   section, and a note that the screenshots show v1.0.x.
 - Open tasks moved to GitHub issues; `docs/OPEN_TASKS.md` now points there.

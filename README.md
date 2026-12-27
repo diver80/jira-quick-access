@@ -9,7 +9,7 @@ No dock clutter, no window to manage. Slide the pointer to the edge of the scree
 Current source version: **1.3.3** (`main.go`, `build.sh`). Build outputs are generated locally under `dist/` and are not committed to Git; release binaries are on [GitHub Releases](https://github.com/diver80/jira-quick-access/releases).
 
 > [!NOTE]
-> **Platform support**: **macOS (Darwin) is the primary platform and the only one that is tested** (native Cocoa edge docking, embedded WebKit, Retina icons; the app bundle requires macOS 11 or later, *Launch at login* macOS 13 or later). Windows and Linux builds are experimental and not tested: tickets open in the default browser (no embedded ticket view), the fan closes after 8 seconds without pointer movement ([#1](https://github.com/diver80/jira-quick-access/issues/1)), and the global hotkey, notifications, launch at login and always-on-top/auto-hide are not available.
+> **Platform support**: **macOS (Darwin) is the primary platform and the only one that is tested** (native Cocoa edge docking, embedded WebKit, Retina icons; the app requires macOS 12 or later because Go 1.25+ does; *Launch at login* macOS 13 or later). Windows and Linux builds are experimental and not tested: tickets open in the default browser (no embedded ticket view), the fan closes after 8 seconds without pointer movement ([#1](https://github.com/diver80/jira-quick-access/issues/1)), and the global hotkey, notifications, launch at login and always-on-top/auto-hide are not available.
 
 ---
 
@@ -73,7 +73,7 @@ Service health of 8 Atlassian Cloud products (**Jira Software**, **Jira Service 
 - **Ticket header**: the ticket key and summary with **Copy key**, **Copy link**, **Copy branch** and **Open ↗** (browser).
 - **Board**: the **Overview** button (or `⌘B`) shows the same tickets — configured JQL, instance filter and search — in three read-only columns by Jira status category: *To Do*, *In Progress*, *Done*. Click a card to open the ticket, or its **ticket key** to see that ticket's changes.
 - **Changes**: the board's second tab is a changelog per instance for the tickets of its JQL filter — status changes, other field updates (assignee, priority, sprint, …), **new and edited comments** with author and excerpt, and tickets entering or leaving the filter — grouped by day, newest first. Comments that @mention you are highlighted and announced with a notification. New entries since your last visit get a dot (and a counter on the tab, a dot on the Overview button and an amber ticket count on the resting capsule); your own changes never count as new, and **Hide mine** hides them from the list. Click an entry to open the ticket, scrolled to the comment; click its **ticket key** to show only that ticket's changes (`Esc` or the chip in the header clears the filter). Each refresh runs one extra search per instance (`updated` since the last check, with Jira's changelog) plus one comment request per changed ticket; the first check looks back 7 days. Entries are kept 30 days. The changelog can be switched off per instance.
-- **Notifications (macOS)**: after each refresh, newly assigned tickets and status changes are announced. Changes to tickets you opened in the last 15 minutes are skipped; clicking a notification opens the ticket.
+- **Notifications (macOS)**: after each refresh, new tickets (any ticket that is new in an instance's JQL result) and status changes are announced. Changes to tickets you opened in the last 15 minutes are skipped; clicking a notification opens the ticket.
 - **Ticket order**: Jira order (each instance's JQL `ORDER BY`), last updated, priority or status.
 - **Update check**: once a day the app asks GitHub for the latest release and shows a notice in Settings when a newer version exists. It downloads and installs nothing.
 
@@ -108,7 +108,7 @@ Standard macOS clipboard shortcuts work in the embedded WebKit view and in input
 - **No telemetry**: no account, no server of its own, no analytics or tracking. Besides your Jira sites, the app only contacts Atlassian's public status pages (health monitoring) and the GitHub releases API (update check); both can be switched off in Settings.
 - **Update check only notifies**: it never downloads or installs anything.
 - **Direct to Jira**: requests go straight from your machine to the Jira instances you configured. Use `https://` base URLs; `http://` is still accepted today ([#3](https://github.com/diver80/jira-quick-access/issues/3)).
-- **Writes to Jira** happen only after a click by you.
+- **Read-only towards Jira**: the app only reads from your Jira instances; it changes no tickets.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
@@ -198,7 +198,10 @@ jira-quick-access/
     │   ├── features.go, components.go, icons.go
     │   └── theme.go          # colors, sizes, fonts
     └── window/               # platform layer
+        ├── manager.go        # the Manager interface the UI talks to
+        ├── browser.go        # OpenURL: http(s) links in the default browser
         ├── manager_darwin.go, system_darwin.m, webview_delegate_darwin.m  # macOS: NSPanel, docking, WKWebView, hotkey, notifications
+        ├── system_darwin.go, system_other.go                             # hotkey, notifications, launch at login (macOS) / no-op stubs
         ├── manager_windows.go, manager_fallback.go                       # Windows / Linux (reduced)
         └── capabilities_*.go # what the platform can do
 ```

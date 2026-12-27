@@ -8,8 +8,9 @@ per-instance Changes tab with unread counts and @mention notifications, and the 
 - **For** people who work in Jira all day, on macOS (primary, the maintainer's daily driver and the only tested platform).
 - **Must do well:** the rail is always there and never in the way; tickets, counts and changes are current without the user doing anything;
   a ticket opens instantly; API tokens stay secret; several instances (Cloud + DC) side by side.
-- **Won't:** no account, server or telemetry of its own; no Electron; never write to Jira without a click by the user (transitions only on
-  request). Windows and Linux builds are experimental: tickets open in the browser, no hotkey, notifications, auto-hide or launch at login.
+- **Won't:** no account, server or telemetry of its own; no Electron; never write to Jira without a click by the user (today the UI
+  only reads from Jira). Windows and Linux builds are experimental: tickets open in the browser, no hotkey, notifications, auto-hide or
+  launch at login.
 - Plans and open decisions: GitHub issues (e.g. #12: mygo 1.0 and a `pkg/jira` shared with OmaCove). `docs/OPEN_TASKS.md` is older notes.
 
 ## Design
@@ -38,7 +39,8 @@ Screenshots for the README live in `docs/screenshots/`.
 - **The embedded WebKit view gets no credentials;** login is the page's own (cookies/SSO). Links to other hosts open outside, only `http`,
   `https`, `mailto`. `window.OpenURL` opens only `http(s)` URLs with a host and never uses a shell.
 - **Content from Jira and Statuspage is untrusted:** escape it before it goes into HTML (`html.EscapeString`), never build a command from it.
-- **Writes to Jira** (transitions) happen only after a click by the user, against the instance the ticket came from.
+- **Writes to Jira:** the UI only reads from Jira today (`pkg/jira` has transition client code that no view calls). Any write added
+  later happens only after a click by the user, against the instance the ticket came from.
 - Not a concern: local attackers with the user's account.
 
 ## Commands
