@@ -52,10 +52,12 @@ Screenshots for the README live in `docs/screenshots/`.
 CI (`.github/workflows/check.yml`, required checks `linux` and `macos`) runs it again from a fresh checkout and builds the app. Then start
 the app (`go run .`) and use what you changed.
 - **Never touch the user's real data in tests:** not `~/.jira-quick-access/` (config with tokens, backups, changelog), not the real
-  clipboard or browser where you can avoid it. `storage.go` redirects the config to a temp folder under `go test`; tests that need their own
-  config use `t.TempDir()` with `jira.SetConfigFilePathForTesting`. New code that opens URLs goes through the swappable `openURL`
+  clipboard or browser where you can avoid it. `storage.go` redirects the config to a temp folder under `go test`, unless
+  `JIRA_QUICK_ACCESS_CONFIG` is set (it wins), so never run the tests with it exported; tests that need their own config use
+  `t.TempDir()` with `jira.SetConfigFilePathForTesting`. New code that opens URLs goes through the swappable `openURL`
   (`app_view.go`), never `window.OpenURL` directly, so tests can't open a browser (some older call sites in `changes.go`, `app_view.go`,
-  `settings_interaction.go` still do; move them when you touch them).
+  `settings_interaction.go` still do, and `TestWindowManagerInterfaceAndLifecycle` calls the real `OpenTicketURL`; move them when you
+  touch them).
 - **Tests run on every OS.** Tests of the macOS path set the capability they need (`withEmbeddedTicketView`, `withoutNativeFeatures` in
   `pkg/ui/platform_test.go`); tests that need the Cocoa bridge itself live in `*_darwin_test.go` with `//go:build darwin && cgo`.
 - **UI thread:** background goroutines (polls, changelog, status, update) change shared state only under `v.mu` and hand UI work to the UI

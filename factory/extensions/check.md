@@ -7,7 +7,7 @@ kind: check
 
 Locally: `go vet ./... && go test -count=1 ./...` (on the Mac with `-race`), as `AGENTS.md` says under "Check your work". CI
 (`.github/workflows/check.yml`) runs it again from a fresh checkout on every pull request, as the required checks `linux` and `macos`:
-vet for darwin, linux and windows, the tests (with `-race` on macOS) and a build of the app. Read the result with `gh pr checks <n>` and a
+vet for darwin, linux and windows, the tests with `-race` on both and a build of the app. Read the result with `gh pr checks <n>` and a
 failed log with `gh run view <run-id> --log-failed`.
 
 Red means no merge, whoever asks. A test that fails now and then is a bug of its own: write it down as an issue. Never skip, delete or
