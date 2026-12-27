@@ -4,6 +4,8 @@ Jira tickets that live at the edge of your screen. A native desktop companion fo
 
 No dock clutter, no window to manage. Slide the pointer to the edge of the screen and the deck fans out.
 
+🌐 **Website:** [diver80.github.io/jira-quick-access](https://diver80.github.io/jira-quick-access/) (English and German).
+
 📥 **Download:** the [latest release on GitHub](https://github.com/diver80/jira-quick-access/releases/latest), or with Homebrew: `brew install --cask diver80/tap/jira-quick-access` (details in [How to Install](#-how-to-install--launch-on-macos)). Open source under the [MIT License](LICENSE). What changed between versions: [CHANGELOG.md](CHANGELOG.md).
 
 Current source version: **1.3.3** (`main.go`, `build.sh`). Build outputs are generated locally under `dist/` and are not committed to Git; release binaries are on [GitHub Releases](https://github.com/diver80/jira-quick-access/releases).
@@ -174,8 +176,9 @@ The tests never touch your real `~/.jira-quick-access/`: under `go test` the con
 jira-quick-access/
 ├── main.go                   # start, window setup, poll loop, update check, --version
 ├── build.sh                  # builds, packaging, install, release
-├── assets/                   # app icon and its generator
-├── docs/screenshots/         # README screenshots (v1.0.x)
+├── assets/                   # app icon and its generator, generate_og.go (the site's og.png)
+├── docs/                     # project website (GitHub Pages from main /docs): index.html, de/, og.png
+│   └── screenshots/          # README and site screenshots (v1.0.x)
 ├── factory/                  # how the agent team works (OpenFactory)
 ├── .github/workflows/        # CI (check.yml)
 └── pkg/

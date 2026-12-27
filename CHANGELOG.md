@@ -10,6 +10,7 @@ The entries up to 1.3.3 were reconstructed from the git tags and commit messages
 ## [Unreleased]
 
 ### Added
+- Project website at https://diver80.github.io/jira-quick-access/ (English and German), served by GitHub Pages from `docs/`.
 - MIT `LICENSE` (copyright Frank Hess).
 - `CHANGELOG.md` and `SECURITY.md`.
 - CI on GitHub Actions (`.github/workflows/check.yml`): required checks `linux` and `macos` run vet, `go test -race` and the builds on
