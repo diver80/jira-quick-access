@@ -8,3 +8,6 @@ var (
 	EmbeddedTicketView = true
 	PointerTracking    = true
 )
+
+// nativeEdgeWindow says whether the window supports edge auto-hide (Cocoa panel).
+const nativeEdgeWindow = true

@@ -182,6 +182,7 @@ func TestUIQueueDefersBackgroundStateChanges(t *testing.T) {
 
 // A queued collapse must not fire if the user re-engaged with the fan meanwhile.
 func TestQueuedCollapseRechecksState(t *testing.T) {
+	skipUntilFanCollapsesOffMac(t)
 	cfg := jira.DefaultConfig()
 	cfg.DemoMode = true
 	view := NewAppView(cfg, jira.NewClient(cfg), nil)

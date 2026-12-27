@@ -8,3 +8,7 @@ var (
 	EmbeddedTicketView = false
 	PointerTracking    = false
 )
+
+// nativeEdgeWindow says whether the window supports edge auto-hide; the fallback
+// and Windows managers do not (SetAutoHide is a no-op there).
+const nativeEdgeWindow = false

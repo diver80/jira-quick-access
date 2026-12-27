@@ -582,6 +582,7 @@ func TestAppViewConcurrencyParallelRace(t *testing.T) {
 
 // Tier 1 & 4: Comprehensive AppView Click, Hover, and Settings Scenarios
 func TestAppViewClickAndHoverDetails(t *testing.T) {
+	withEmbeddedTicketView(t)
 	view, _ := createTestAppView()
 	defer view.Close()
 
@@ -1559,6 +1560,7 @@ func TestAppViewSetVersionAndSettingsBadge(t *testing.T) {
 }
 
 func TestFanStateFourWorkItemsClickable(t *testing.T) {
+	withEmbeddedTicketView(t)
 	cfg := jira.Config{
 		StatusCheckEnabled: true,
 		Instances: []jira.InstanceConfig{
