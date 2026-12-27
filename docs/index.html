@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Quick Access: your Jira tickets at the edge of your macOS screen</title>
+  <meta name="description" content="A native macOS app that docks your Jira tickets to the screen edge: fan them out, search, open a ticket in an embedded view, see a board, a Changes feed with @mentions and the Atlassian status. Jira Cloud and Data Center side by side. Free and open source (MIT).">
+  <link rel="canonical" href="https://diver80.github.io/jira-quick-access/">
+  <link rel="alternate" hreflang="en" href="https://diver80.github.io/jira-quick-access/">
+  <link rel="alternate" hreflang="de" href="https://diver80.github.io/jira-quick-access/de/">
+  <link rel="alternate" hreflang="x-default" href="https://diver80.github.io/jira-quick-access/">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jira Quick Access">
+  <meta property="og:url" content="https://diver80.github.io/jira-quick-access/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:title" content="Jira Quick Access: your Jira tickets at the edge of your macOS screen">
+  <meta property="og:description" content="A native macOS app that docks your Jira tickets to the screen edge. Jira Cloud and Data Center, board, Changes feed with @mentions, Atlassian status. Free and open source (MIT).">
+  <meta property="og:image" content="https://diver80.github.io/jira-quick-access/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jira Quick Access app icon with the tagline: Your Jira tickets, at the edge of your screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jira Quick Access: your Jira tickets at the edge of your macOS screen">
+  <meta name="twitter:description" content="A native macOS app that docks your Jira tickets to the screen edge. Jira Cloud and Data Center, board, Changes feed with @mentions, Atlassian status. Free and open source (MIT).">
+  <meta name="twitter:image" content="https://diver80.github.io/jira-quick-access/og.png">
+  <meta name="twitter:image:alt" content="Jira Quick Access app icon with the tagline: Your Jira tickets, at the edge of your screen.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Jira Quick Access",
+    "description": "A native macOS app that docks your Jira tickets to the screen edge: fan them out, search, open a ticket in an embedded view, see a board, a Changes feed with @mentions and the Atlassian status. Jira Cloud and Data Center side by side. Free and open source (MIT).",
+    "url": "https://diver80.github.io/jira-quick-access/",
+    "image": "https://diver80.github.io/jira-quick-access/og.png",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS 12+",
+    "softwareVersion": "1.3.3",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "downloadUrl": "https://github.com/diver80/jira-quick-access/releases/latest",
+    "installUrl": "https://diver80.github.io/jira-quick-access/#download",
+    "codeRepository": "https://github.com/diver80/jira-quick-access",
+    "author": { "@type": "Person", "name": "Frank Hess", "url": "https://github.com/diver80" },
+    "sameAs": "https://github.com/diver80/jira-quick-access"
+  }
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><img src="icon.png" alt="" width="28" height="28"><span>Jira Quick Access</span><small>1.3.3</small></a>
+      <nav class="nav-links" aria-label="Main" title="Main">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/diver80/jira-quick-access" rel="noopener">GitHub</a>
+      </nav>
+      <div class="pill" role="group" aria-label="Theme" title="Theme">
+        <button type="button" id="theme-dark" class="active" aria-pressed="true" aria-label="Dark theme" title="Dark theme">☾</button>
+        <button type="button" id="theme-light" aria-pressed="false" aria-label="Light theme" title="Light theme">☀</button>
+      </div>
+      <div class="pill" role="group" aria-label="Language" title="Language">
+        <a id="btn-en" class="active" href="./" hreflang="en" lang="en" title="English">EN</a>
+        <a id="btn-de" href="de/" hreflang="de" lang="de" title="Deutsch">DE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">macOS · Jira Cloud &amp; Data Center · open source, MIT</span>
+        <h1>Your Jira tickets, at the edge of your screen.</h1>
+        <p class="lead">A native macOS app with no Dock icon and no window to manage. A slim capsule sits on the screen edge with your ticket counts; move the pointer onto it and your tickets fan out, click one and it slides open. Several Jira sites, Cloud and Data Center, side by side.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/diver80/jira-quick-access/releases/latest" rel="noopener">Download for macOS (DMG)</a>
+          <a class="btn" href="https://github.com/diver80/jira-quick-access" rel="noopener">Source on GitHub</a>
+        </div>
+        <div class="hero-cmd"><code id="cmd-hero">brew install --cask diver80/tap/jira-quick-access</code><button class="copy" type="button" data-copy="cmd-hero" data-copied="Copied">Copy</button></div>
+        <p class="note">Version 1.3.3 · macOS 12 or later · Universal 2 (Apple silicon and Intel) · free, MIT licence</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <p class="sub">Three states on the screen edge. The app is always there and never in the way.</p>
+        <p class="oldnote"><strong>Screenshots are being redone in demo mode.</strong> Until then the capsule is shown as it looked in version 1.0.x, and the fan and the open ticket are drawn illustrations. The current version also has the board, the Changes tab, actions in the ticket header and an overview icon on the capsule.</p>
+        <div class="states">
+          <figure>
+            <button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/rest.png" width="160" height="520" alt="The capsule at rest on the screen edge: one beacon and ticket count per Jira site, with status gauges (version 1.0.x)"></button>
+            <h3>Rest</h3>
+            <p>A 36 pt frosted capsule on the edge: a beacon, a live ticket count and To Do / In Progress / Done gauges for each Jira site. A site with unseen changes shows its count in amber.</p>
+            <span class="when">When: idle</span>
+          </figure>
+          <figure>
+            <div class="illus" role="img" aria-label="Illustration, not a screenshot: pastel ticket tabs down the screen edge with a search field on top"><div class="ill-fan"><span class="s"></span><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div><span class="ill-tag">Illustration</span></div>
+            <h3>Fan</h3>
+            <p>Ticket tabs shingle down the edge, with instant search, switching between sites and Dock-style magnification on hover.</p>
+            <span class="when">When: the pointer enters the capsule, or <kbd>⌥⌘J</kbd></span>
+          </figure>
+          <figure>
+            <div class="illus" role="img" aria-label="Illustration, not a screenshot: a ticket opened in a panel next to the column of ticket tabs"><div class="ill-exp"><div class="ill-sheet"><i class="h"></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i></div><div class="ill-fan sm"><span class="t c1"></span><span class="t c2"></span><span class="t c3"></span><span class="t c4"></span><span class="t c5"></span><span class="t c1"></span></div></div><span class="ill-tag">Illustration</span></div>
+            <h3>Expanded</h3>
+            <p>The ticket slides open in an embedded WebKit view, without Jira’s global navigation. You log in there as in a browser (cookies, SSO); the view gets no credentials from the app.</p>
+            <span class="when">When: click a tab</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="container">
+        <h2>Features</h2>
+        <p class="sub">Made for people who work in Jira all day. Tickets, counts and changes stay current without you doing anything.</p>
+        <div class="grid">
+          <div class="card"><div class="ico">◎</div><h3>Several Jira sites</h3><p>Jira Cloud and Jira Data Center side by side, each with its own credentials, JQL query and accent colour. If one site fails, its tickets stay visible from the last refresh and its beacon turns red.</p></div>
+          <div class="card"><div class="ico">✉</div><h3>Changes tab</h3><p>A feed per site of what happened to the tickets of your query: status and field changes, new and edited comments, tickets entering or leaving the filter. New entries get a dot and an unread count; comments that @mention you are highlighted and announced. Your own changes never count as new.</p></div>
+          <div class="card"><div class="ico">▦</div><h3>Board</h3><p>The same tickets in three read-only columns by status category: To Do, In Progress, Done. Click a card to open it, or its key to see that ticket’s changes.</p></div>
+          <div class="card"><div class="ico">⎘</div><h3>Ticket header</h3><p>Copy the key, the link or a Git branch name (<code>feature/OPS-12-fix-login-timeout</code>), or open the ticket in your browser.</p></div>
+          <div class="card"><div class="ico">◉</div><h3>Atlassian status</h3><p>Service health of 8 Atlassian Cloud products (Jira, Jira Service Management, Confluence, Bitbucket, Rovo and more) from Atlassian’s public status pages. Can be switched off.</p></div>
+          <div class="card"><div class="ico">⌨</div><h3>Keyboard first</h3><p><kbd>⌥⌘J</kbd> opens the ticket list with search focused from any app. <kbd>↑</kbd><kbd>↓</kbd> select, <kbd>⌘B</kbd> board, <kbd>⌘L</kbd> changes, <kbd>⌘O</kbd> open in browser, <kbd>⌘⇧C</kbd> copy branch, <kbd>Esc</kbd> back.</p></div>
+          <div class="card"><div class="ico">◔</div><h3>Notifications</h3><p>New tickets in your query, status changes and @mentions as macOS notifications. A click opens the ticket. Tickets you just had open are skipped.</p></div>
+          <div class="card"><div class="ico">↻</div><h3>Update check</h3><p>Once a day the app asks GitHub for the latest release and shows a notice in Settings. It never downloads or installs anything by itself.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2>Screenshots</h2>
+        <p class="sub">The Atlassian Cloud status panel, from version 1.0.x. Further screenshots will be made in demo mode, with made-up tickets.</p>
+        <div class="shots one">
+          <figure><button type="button" class="zoom" aria-haspopup="dialog"><img src="screenshots/status.png" width="1560" height="1160" loading="lazy" alt="Atlassian Cloud status panel with the health of eight products (version 1.0.x)"></button><figcaption>Atlassian Cloud status (1.0.x)</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="alt">
+      <div class="container">
+        <h2>Download</h2>
+        <p class="sub">Free and open source. macOS is the primary platform and the only one that is tested.</p>
+        <div class="dl">
+          <div class="card">
+            <h3>Homebrew <span class="tag">recommended</span></h3>
+            <p>Installs into <code>/Applications</code> and updates with <code>brew upgrade</code>.</p>
+            <div class="codebox"><pre><code id="cmd-brew">brew install --cask diver80/tap/jira-quick-access</code></pre><button class="copy" type="button" data-copy="cmd-brew" data-copied="Copied">Copy</button></div>
+            <pre><code>brew upgrade --cask jira-quick-access   # later, to update</code></pre>
+          </div>
+          <div class="card">
+            <h3>DMG</h3>
+            <p>Download <code>…-macOS-Universal.dmg</code> from the latest release, open it and drag <strong>Jira Quick Access</strong> onto <strong>Applications</strong>. Universal 2: runs natively on Apple silicon and Intel, macOS 12 or later (<em>Launch at login</em> needs macOS 13).</p>
+            <a class="btn primary" href="https://github.com/diver80/jira-quick-access/releases/latest" rel="noopener">Latest release on GitHub</a>
+          </div>
+        </div>
+        <details>
+          <summary>macOS says the app can’t be opened</summary>
+          <p>The app is ad-hoc signed but not notarized, because the project has no Apple Developer ID. If macOS blocks it on the first launch, remove the quarantine flag once:</p>
+          <div class="codebox"><pre><code id="cmd-xattr">xattr -dr com.apple.quarantine "/Applications/Jira Quick Access.app"</code></pre><button class="copy" type="button" data-copy="cmd-xattr" data-copied="Copied">Copy</button></div>
+        </details>
+        <details>
+          <summary>Windows and Linux (experimental, untested)</summary>
+          <p>Each release also has <code>.zip</code> (Windows) and <code>.tar.gz</code> (Linux) builds for amd64 and arm64 on the <a href="https://github.com/diver80/jira-quick-access/releases/latest" rel="noopener">release page</a>. They are not tested and do less than on macOS:</p>
+          <ul class="plain">
+            <li>tickets open in your default browser (no embedded ticket view);</li>
+            <li>the fan closes after 8 seconds without pointer movement (<a href="https://github.com/diver80/jira-quick-access/issues/1" rel="noopener">#1</a>);</li>
+            <li>no global hotkey, no notifications, no launch at login, no always-on-top or auto-hide.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Build it yourself</summary>
+          <p>With Go and the Xcode command line tools on a Mac: <code>./build.sh install</code> builds the Universal 2 app and installs it into <code>/Applications</code>. Details in the <a href="https://github.com/diver80/jira-quick-access#readme" rel="noopener">README</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <h2>Privacy &amp; security</h2>
+        <p class="sub">No account, no server of its own, no telemetry. Your tickets go straight from your Mac to your Jira sites.</p>
+        <div class="grid">
+          <div class="card"><h3>Local only</h3><p>Everything is kept in <code>~/.jira-quick-access/</code> on your machine: settings, the Changes feed (30 days) and safety copies of the config. The folder is readable only by you (<code>0700</code>, files <code>0600</code>).</p></div>
+          <div class="card"><h3>No telemetry</h3><p>No analytics or tracking. Besides your Jira sites the app only contacts Atlassian’s public status pages and the GitHub releases API; both can be switched off in Settings.</p></div>
+          <div class="card"><h3>API tokens: plain text today <span class="tag">open</span></h3><p>Your tokens are stored in plain text in <code>config.json</code> and its backups, protected only by the file permissions. Moving them to the macOS Keychain is planned in <a href="https://github.com/diver80/jira-quick-access/issues/2" rel="noopener">issue #2</a>. Tokens are masked in the UI and in debug logs.</p></div>
+          <div class="card"><h3>Read-only towards Jira</h3><p>The app reads tickets, changelogs and comments. It changes nothing in Jira. Use <code>https://</code> addresses; <code>http://</code> is still accepted (<a href="https://github.com/diver80/jira-quick-access/issues/3" rel="noopener">#3</a>).</p></div>
+        </div>
+        <p class="note">Found a vulnerability? See <a href="https://github.com/diver80/jira-quick-access/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <h2>FAQ</h2>
+        <details><summary>Does it work with Jira Cloud and Jira Data Center?</summary><p>Yes, both, also at the same time. For Cloud you enter your e-mail and an API token; for Data Center leave the e-mail empty and use a personal access token. Each site has its own JQL query, so you decide which tickets appear.</p></details>
+        <details><summary>Which permissions does the API token need?</summary><p>A token acts with your own Jira permissions. The app only reads your issues, their changelog and comments; it changes nothing in Jira. Nothing you cannot see in Jira yourself shows up.</p></details>
+        <details><summary>Why does macOS block the app on the first launch?</summary><p>It is not notarized by Apple, because the project has no Developer ID. Remove the quarantine flag once with the xattr command shown under Download.</p></details>
+        <details><summary>Where are my settings and tokens?</summary><p>In ~/.jira-quick-access/config.json on your Mac, readable only by your user. The tokens are in plain text there today; the move to the Keychain is tracked in issue #2.</p></details>
+        <details><summary>Does it run on Windows or Linux?</summary><p>There are experimental, untested builds. Tickets open in the browser there, and the hotkey, notifications, launch at login and auto-hide are missing. macOS is the platform the app is made for.</p></details>
+        <details><summary>How is it different from OmaCove?</summary><p><a href="https://diver80.github.io/omacove/" rel="noopener">OmaCove</a>, by the same author, is a general desktop widget app with a built-in Jira module. Jira Quick Access does one thing: Jira, with the embedded ticket view, board, Changes feed and Atlassian status.</p></details>
+        <details><summary>Is this an Atlassian product?</summary><p>No. Jira Quick Access is an independent open source project. It is not affiliated with or endorsed by Atlassian.</p></details>
+        <details><summary>Does this page track me?</summary><p>No. No analytics, no cookies, no external fonts or scripts. Only your theme choice is kept in your browser’s local storage.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>Jira Quick Access · <a href="https://github.com/diver80/jira-quick-access" rel="noopener">github.com/diver80/jira-quick-access</a> · <a href="https://github.com/diver80/jira-quick-access/blob/main/LICENSE" rel="noopener">MIT licence</a> · made by Frank Hess</span>
+      <span><a href="https://github.com/diver80/jira-quick-access/releases" rel="noopener">Releases</a> · <a href="https://github.com/diver80/jira-quick-access/blob/main/CHANGELOG.md" rel="noopener">Changelog</a> · <a href="https://github.com/diver80/jira-quick-access/blob/main/SECURITY.md" rel="noopener">Security</a> · <a href="https://github.com/diver80/jira-quick-access/issues" rel="noopener">Issues</a></span>
+      <span class="foot-tm">Jira and Atlassian are trademarks of Atlassian. This project is not affiliated with Atlassian.</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" title="Enlarged screenshot"><button type="button" id="lightbox-close" aria-label="Close" title="Close">✕</button><img id="lightbox-img" src="data:," alt=""></div>
+
+  <script src="site.js"></script>
+</body>
+</html>

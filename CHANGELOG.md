@@ -10,6 +10,7 @@ The entries up to 1.3.3 were reconstructed from the git tags and commit messages
 ## [Unreleased]
 
 ### Added
+- Project website at https://diver80.github.io/jira-quick-access/ (English and German), served by GitHub Pages from `docs/`.
 - MIT `LICENSE` (copyright Frank Hess).
 - `CHANGELOG.md` and `SECURITY.md`.
 - CI on GitHub Actions (`.github/workflows/check.yml`): required checks `linux` and `macos` run vet, `go test -race` and the builds on
@@ -20,7 +21,7 @@ The entries up to 1.3.3 were reconstructed from the git tags and commit messages
 - The bundle ID is now `de.diver80.jira-quick-access` (it changed after 1.3.3). macOS treats
   the app as a new app, so *Launch at login* and the notification permission may have to be turned on again.
 - README rewritten against the code: the four settings tabs, code layout, platform notes, a Security & privacy section, a Development
-  section, and a note that the screenshots show v1.0.x.
+  section, and a note that the screenshots are being redone in demo mode.
 - Open tasks moved to GitHub issues; `docs/OPEN_TASKS.md` now points there.
 - Example configuration and test data use fictitious hosts and names.
 
@@ -30,6 +31,8 @@ The entries up to 1.3.3 were reconstructed from the git tags and commit messages
 
 ### Removed
 - `instructions.md`, an early design draft that described features the app does not have.
+- Screenshots that showed real Jira data; new ones will be made in demo mode. The README and the site describe those states in
+  text and drawings until then.
 
 ## [1.3.3] - 2026-10-22
 
