@@ -41,3 +41,6 @@ tmp_*
 *.out
 coverage.html
 .superpowers/
+
+# Agent handoff (local, see AGENTS.md)
+HANDOFF.md

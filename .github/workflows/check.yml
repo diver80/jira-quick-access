@@ -1,0 +1,57 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+# The job names `linux` and `macos` are the required checks: rename them only together with
+# the branch protection. Each runs what AGENTS.md calls the check and builds the app.
+# macos is the real platform (cgo, Cocoa/WebKit bridge); linux covers the fallback window
+# layer and vets the windows build. The UI tests are headless and need no GPU.
+jobs:
+  linux:
+    name: linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CGO_ENABLED: "1" # -race needs cgo; release builds for linux/windows use CGO_ENABLED=0
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: go vet (linux)
+        run: go vet ./...
+      - name: go vet (windows)
+        run: GOOS=windows CGO_ENABLED=0 go vet ./...
+      - name: go test -race
+        run: go test -race -count=1 ./...
+      - name: Build (linux, CGO_ENABLED=0)
+        run: CGO_ENABLED=0 go build -o /dev/null .
+      - name: Build (windows, CGO_ENABLED=0)
+        run: GOOS=windows CGO_ENABLED=0 go build -o /dev/null .
+
+  macos:
+    name: macos
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: go vet
+        run: go vet ./...
+      - name: go vet (darwin without cgo)
+        run: CGO_ENABLED=0 go vet ./...
+      - name: go test -race
+        run: go test -race -count=1 ./...
+      - name: Build (cgo, as released)
+        run: go build -o /dev/null .

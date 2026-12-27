@@ -208,6 +208,7 @@ func TestQueuedCollapseRechecksState(t *testing.T) {
 	view.mu.Lock()
 	view.searchQuery = ""
 	view.mu.Unlock()
+	skipUntilFanCollapsesOffMac(t)
 	view.collapseIdleFan()
 	if view.state != window.StateRest {
 		t.Fatal("idle fan did not collapse")

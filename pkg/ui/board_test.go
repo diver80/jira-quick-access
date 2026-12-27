@@ -84,6 +84,7 @@ func boardView(t *testing.T) *AppView {
 }
 
 func TestFanBoardButtonOpensBoardAndCardOpensTicket(t *testing.T) {
+	withEmbeddedTicketView(t)
 	view := boardView(t)
 	view.SetState(window.StateFan)
 	w, h := view.computeSize(window.StateFan)
