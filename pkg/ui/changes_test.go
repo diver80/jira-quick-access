@@ -106,6 +106,7 @@ func TestHideMineFiltersOwnChanges(t *testing.T) {
 }
 
 func TestClickingCommentOpensTicketAtComment(t *testing.T) {
+	withEmbeddedTicketView(t)
 	view := newChangesTestView(t)
 	view.OpenChanges()
 	r := expandedCardRect(window.DockSideRight)
@@ -255,6 +256,7 @@ func TestDayLabels(t *testing.T) {
 }
 
 func TestClickingKeyFiltersChangesToTicket(t *testing.T) {
+	withEmbeddedTicketView(t)
 	view := newChangesTestView(t)
 	view.mu.Lock()
 	view.changelog.Add("a", []jira.ChangeEntry{{ID: "c:2", IssueKey: "A-2", Kind: jira.ChangeComment, Text: "zweiter", At: time.Now().Add(-time.Minute)}}, time.Now())
@@ -325,6 +327,7 @@ func TestOverviewButtonLabelFits(t *testing.T) {
 }
 
 func TestBoardCardKeyShowsTicketChanges(t *testing.T) {
+	withEmbeddedTicketView(t)
 	view := newChangesTestView(t)
 	view.OpenBoard()
 	r := expandedCardRect(window.DockSideRight)

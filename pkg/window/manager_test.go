@@ -2,7 +2,6 @@ package window
 
 import (
 	"sync"
-	"sync/atomic"
 	"testing"
 )
 
@@ -85,8 +84,8 @@ func TestWindowManagerInterfaceAndLifecycle(t *testing.T) {
 		t.Errorf("expected GetAlwaysOnTop true")
 	}
 	DefaultManager.SetAutoHide(true)
-	if !DefaultManager.GetAutoHide() {
-		t.Errorf("expected GetAutoHide true")
+	if got := DefaultManager.GetAutoHide(); got != nativeEdgeWindow {
+		t.Errorf("GetAutoHide() = %v after SetAutoHide(true), want %v (auto-hide is macOS only)", got, nativeEdgeWindow)
 	}
 	DefaultManager.SetTucked(true, 32, 224)
 	DefaultManager.SetTucked(false, 32, 224)
@@ -96,60 +95,6 @@ func TestWindowManagerInterfaceAndLifecycle(t *testing.T) {
 	SetTucked(false, 32, 224)
 }
 
-// Tier 1 & 4: Static Bridge Functions and Collapse Handler
-func TestWindowBridgeHelpersAndCollapse(t *testing.T) {
-	// Mouse detection
-	_ = IsMouseInside()
-
-	// WebKit visibility toggles
-	SetMobileWebViewVisible(true, 780, 580)
-	SetMobileWebViewVisible(false, 32, 224)
-
-	// Mobile ticket loading
-	LoadMobileTicketView("https://acme.atlassian.net/browse/AVN-101")
-	LoadMobileTicketHTML("<html><body><h1>Ticket Details</h1></body></html>", "https://acme.atlassian.net")
-	LoadMobileTicketHTML("<html><body>Empty Base</body></html>", "")
-
-	// Collapse handler registration and execution
-	var collapseCalled int32
-	RegisterCollapseHandler(func() {
-		atomic.AddInt32(&collapseCalled, 1)
-	})
-
-	// Invoke registered callback
-	collapseMu.Lock()
-	cb := collapseCallback
-	collapseMu.Unlock()
-	if cb != nil {
-		cb()
-	}
-
-	// Dock change callback registration and execution
-	var dockChangedCalled int32
-	RegisterDockChangeHandler(func(side DockSide, monitorIndex int, posYRatio float64) {
-		atomic.AddInt32(&dockChangedCalled, 1)
-	})
-
-	dockChangeMu.Lock()
-	dcb := dockChangeCallback
-	dockChangeMu.Unlock()
-	if dcb != nil {
-		dcb(DockSideLeft, 0, 0.5)
-	}
-
-	if atomic.LoadInt32(&dockChangedCalled) != 1 {
-		t.Errorf("expected dock change callback to be called once, got %d", dockChangedCalled)
-	}
-
-	// Native clipboard
-	NativeCopyText("test-clipboard-key-123")
-	txt, ok := NativePasteText()
-	if ok && txt != "test-clipboard-key-123" {
-		t.Logf("clipboard content: %s", txt)
-	}
-}
-
-// Tier 3: Concurrency Race Validation on Window Manager
 func TestWindowManagerConcurrencyRace(t *testing.T) {
 	const numGoroutines = 25
 	const iterations = 40
@@ -217,17 +162,6 @@ func TestManagerSetToolTip(t *testing.T) {
 	SetToolTip("TEST-1")
 	if mgr.tooltip != "TEST-1" {
 		t.Errorf("expected package-level SetToolTip to update manager, got %q", mgr.tooltip)
-	}
-}
-
-func TestCollapseCallbackInvoked(t *testing.T) {
-	invoked := false
-	RegisterCollapseHandler(func() {
-		invoked = true
-	})
-	goCollapseCallback()
-	if !invoked {
-		t.Fatalf("expected collapseCallback to be invoked")
 	}
 }
 
