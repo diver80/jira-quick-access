@@ -33,13 +33,13 @@ func TestDeltaJQLStripsOrderByAndUsesRelativeWindow(t *testing.T) {
 func TestCommentTextFromADFAndMentions(t *testing.T) {
 	body := json.RawMessage(`{"type":"doc","content":[
 		{"type":"paragraph","content":[
-			{"type":"mention","attrs":{"id":"acc-me","text":"@Frank Hess"}},
+			{"type":"mention","attrs":{"id":"acc-me","text":"@Jane Doe"}},
 			{"type":"text","text":" bitte das Mapping prüfen"},
 			{"type":"hardBreak"},
 			{"type":"text","text":"danke"}]},
 		{"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Punkt eins"}]}]}]}]}`)
 	text, mentions := commentText(body)
-	if text != "@Frank Hess bitte das Mapping prüfen danke Punkt eins" {
+	if text != "@Jane Doe bitte das Mapping prüfen danke Punkt eins" {
 		t.Fatalf("unexpected text %q", text)
 	}
 	if len(mentions) != 1 || mentions[0].AccountID != "acc-me" {
@@ -48,11 +48,11 @@ func TestCommentTextFromADFAndMentions(t *testing.T) {
 }
 
 func TestCommentTextFromWikiMarkup(t *testing.T) {
-	text, mentions := commentText(json.RawMessage(`"h2. Ergebnis\n*Wichtig*: siehe [Doku|https://x.test/doc] und !screen.png! {code}x := 1{code}\n[~fhess] snake_case bleibt"`))
-	if text != "Ergebnis Wichtig: siehe Doku und [image] x := 1 @fhess snake_case bleibt" {
+	text, mentions := commentText(json.RawMessage(`"h2. Ergebnis\n*Wichtig*: siehe [Doku|https://x.test/doc] und !screen.png! {code}x := 1{code}\n[~jdoe] snake_case bleibt"`))
+	if text != "Ergebnis Wichtig: siehe Doku und [image] x := 1 @jdoe snake_case bleibt" {
 		t.Fatalf("unexpected text %q", text)
 	}
-	if len(mentions) != 1 || mentions[0].Name != "fhess" {
+	if len(mentions) != 1 || mentions[0].Name != "jdoe" {
 		t.Fatalf("unexpected mentions %+v", mentions)
 	}
 }
@@ -68,7 +68,7 @@ func TestExcerptCutsAtWordBoundary(t *testing.T) {
 
 func TestHistoryEntriesSkipNoiseAndShortenLongText(t *testing.T) {
 	var h changelogHistory
-	_ = json.Unmarshal([]byte(`{"id":"500","author":{"accountId":"acc-me","displayName":"Frank"},"created":"2026-10-20T09:00:00.000+0200","items":[
+	_ = json.Unmarshal([]byte(`{"id":"500","author":{"accountId":"acc-me","displayName":"Jane"},"created":"2026-10-20T09:00:00.000+0200","items":[
 		{"field":"status","fromString":"To Do","toString":"In Progress"},
 		{"field":"Rank","fromString":"","toString":"Ranked higher"},
 		{"field":"description","fromString":"old","toString":"new"},
@@ -114,7 +114,7 @@ func fakeJira(t *testing.T, cloud bool, now time.Time, commentHits *atomic.Int32
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case strings.HasSuffix(r.URL.Path, "/myself"):
-			_, _ = io.WriteString(w, `{"accountId":"acc-me","displayName":"Frank"}`)
+			_, _ = io.WriteString(w, `{"accountId":"acc-me","displayName":"Jane"}`)
 		case r.URL.Path == "/rest/api/2/search" && cloud, r.URL.Path == "/rest/api/3/search/jql" && !cloud:
 			w.WriteHeader(http.StatusNotFound)
 		case strings.Contains(r.URL.Path, "/search"):
@@ -139,7 +139,7 @@ func fakeJira(t *testing.T, cloud bool, now time.Time, commentHits *atomic.Int32
 				t.Errorf("comments must be requested newest first: %s", r.URL.RawQuery)
 			}
 			_, _ = io.WriteString(w, `{"startAt":0,"total":2,"comments":[
-				{"id":"9","author":{"accountId":"other","displayName":"Maria"},"body":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mention","attrs":{"id":"acc-me","text":"@Frank"}},{"type":"text","text":" schau mal"}]}]},"created":"`+jiraStamp(now.Add(-2*time.Minute))+`","updated":"`+jiraStamp(now.Add(-2*time.Minute))+`"},
+				{"id":"9","author":{"accountId":"other","displayName":"Maria"},"body":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mention","attrs":{"id":"acc-me","text":"@Jane"}},{"type":"text","text":" schau mal"}]}]},"created":"`+jiraStamp(now.Add(-2*time.Minute))+`","updated":"`+jiraStamp(now.Add(-2*time.Minute))+`"},
 				{"id":"8","author":{"accountId":"acc-me"},"body":"alt","created":"`+jiraStamp(now.Add(-20*24*time.Hour))+`","updated":"`+jiraStamp(now.Add(-20*24*time.Hour))+`"}]}`)
 		default:
 			w.WriteHeader(http.StatusNotFound)
@@ -173,7 +173,7 @@ func TestFetchInstanceChangesCloudAndDataCenter(t *testing.T) {
 			case ChangeStatus:
 				sawStatus = e.To == "In Arbeit" && e.IssueKey == "UAT-163" && e.InstanceID == "i1"
 			case ChangeComment:
-				sawComment = e.Mentioned && !e.Own && e.Text == "@Frank schau mal" && e.URL() == ts.URL+"/browse/UAT-163?focusedCommentId=9"
+				sawComment = e.Mentioned && !e.Own && e.Text == "@Jane schau mal" && e.URL() == ts.URL+"/browse/UAT-163?focusedCommentId=9"
 			}
 		}
 		if !sawStatus || !sawComment {

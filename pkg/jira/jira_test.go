@@ -64,9 +64,9 @@ func TestFormatBranchName(t *testing.T) {
 		{
 			name:     "summary with leading and trailing dashes and spaces",
 			prefix:   "bugfix/",
-			key:      "AVN-22",
+			key:      "ACME-22",
 			summary:  " --- Fix WebKit White Screen on macOS --- ",
-			expected: "bugfix/AVN-22-fix-webkit-white-screen-on-macos",
+			expected: "bugfix/ACME-22-fix-webkit-white-screen-on-macos",
 		},
 		{
 			name:     "summary with numbers and alphanumeric symbols",
@@ -621,14 +621,14 @@ func TestMockHTTPVerifyConnectionScenarios(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprintf(w, `{"displayName":"Frank Hess","emailAddress":"you@example.com","name":"fhess"}`)
+		fmt.Fprintf(w, `{"displayName":"Jane Doe","emailAddress":"you@example.com","name":"jdoe"}`)
 	}))
 	defer tsSuccess.Close()
 
 	client := NewClient(DefaultConfig())
 	name, err := client.VerifyInstanceConnection(context.Background(), tsSuccess.URL, "you@example.com", "tok123")
-	if err != nil || name != "Frank Hess" {
-		t.Fatalf("expected 'Frank Hess', got %q, err=%v", name, err)
+	if err != nil || name != "Jane Doe" {
+		t.Fatalf("expected 'Jane Doe', got %q, err=%v", name, err)
 	}
 
 	// Scenario 2: 200 OK with missing displayName falls back to emailAddress

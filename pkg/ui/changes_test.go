@@ -25,7 +25,7 @@ func newChangesTestView(t *testing.T) *AppView {
 	log.Merge("a", jira.InstanceChanges{Watermark: now.Add(-time.Hour), Backfill: true, Complete: true}, now.Add(-time.Hour))
 	log.Add("a", []jira.ChangeEntry{
 		{ID: "c:1", IssueKey: "A-2", Summary: "A-2 summary", Kind: jira.ChangeComment, Text: "Bitte Mapping prüfen", Author: "Maria", Mentioned: true, CommentID: "1", BaseURL: "https://jira.test", At: now.Add(-5 * time.Minute)},
-		{ID: "h:1:0", IssueKey: "A-1", Kind: jira.ChangeStatus, From: "To Do", To: "In Progress", Author: "Frank", Own: true, At: now.Add(-10 * time.Minute)},
+		{ID: "h:1:0", IssueKey: "A-1", Kind: jira.ChangeStatus, From: "To Do", To: "In Progress", Author: "Jane", Own: true, At: now.Add(-10 * time.Minute)},
 	}, now)
 	log.Add("b", []jira.ChangeEntry{{ID: "h:9:0", IssueKey: "B-1", Kind: jira.ChangeField, Field: "assignee", To: "Maria", At: now}}, now)
 	view.mu.Lock()

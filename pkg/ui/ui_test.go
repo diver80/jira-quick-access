@@ -115,16 +115,16 @@ func createTestAppView() (*AppView, *jira.Client) {
 		Instances: []jira.InstanceConfig{
 			{
 				ID:       "inst-1",
-				Name:     "avono cloud",
-				BaseURL:  "https://avono.atlassian.net",
+				Name:     "acme cloud",
+				BaseURL:  "https://acme.atlassian.net",
 				Email:    "you@example.com",
-				APIToken: "token-avono",
+				APIToken: "token-acme",
 				JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC",
 			},
 			{
 				ID:       "inst-2",
-				Name:     "avono DC",
-				BaseURL:  "https://jira.avono.de",
+				Name:     "acme DC",
+				BaseURL:  "https://jira.example.com",
 				Email:    "you@example.com",
 				APIToken: "token-dc",
 				JQLQuery: "assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC",
@@ -227,7 +227,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Lock()
 	view.issues = []jira.Issue{
 		{
-			Key:        "AVN-101",
+			Key:        "ACME-101",
 			Summary:    "Implement OAuth 2.0 PKCE Flow",
 			InstanceID: "inst-1",
 			Status:     jira.Status{Name: "To Do", CategoryKey: "new"},
@@ -237,7 +237,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     true,
 		},
 		{
-			Key:        "AVN-102",
+			Key:        "ACME-102",
 			Summary:    "Fix WebKit Memory Leak on macOS Darwin",
 			InstanceID: "inst-1",
 			Status:     jira.Status{Name: "In Progress", CategoryKey: "indeterminate"},
@@ -247,7 +247,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     false,
 		},
 		{
-			Key:        "AVN-201",
+			Key:        "ACME-201",
 			Summary:    "Migrate Database to PostgreSQL",
 			InstanceID: "inst-2",
 			Status:     jira.Status{Name: "In Review", CategoryKey: "indeterminate"},
@@ -257,7 +257,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     false,
 		},
 		{
-			Key:        "AVN-202",
+			Key:        "ACME-202",
 			Summary:    "Data Center Rest v2 API Endpoints",
 			InstanceID: "inst-2",
 			Status:     jira.Status{Name: "Done", CategoryKey: "done"},
@@ -267,20 +267,20 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     true,
 		},
 	}
-	view.activeInstIdx = 0 // "inst-1" (avono)
+	view.activeInstIdx = 0 // "inst-1" (acme)
 	view.invalidateFilterCacheLocked()
 	view.mu.Unlock()
 
-	// 1. Initial filtered issues for Instance 0 (avono) -> AVN-101 and AVN-102
+	// 1. Initial filtered issues for Instance 0 (acme) -> ACME-101 and ACME-102
 	filtered := view.getFilteredIssues()
 	if len(filtered) != 2 {
 		t.Fatalf("expected 2 issues for instance 0, got %d", len(filtered))
 	}
-	if filtered[0].Key != "AVN-101" || filtered[1].Key != "AVN-102" {
+	if filtered[0].Key != "ACME-101" || filtered[1].Key != "ACME-102" {
 		t.Errorf("unexpected filtered issues for inst 0: %+v", filtered)
 	}
 
-	// Pinned issue AVN-101 should appear first
+	// Pinned issue ACME-101 should appear first
 	if !filtered[0].Pinned {
 		t.Errorf("expected pinned issue first, got %+v", filtered[0])
 	}
@@ -298,8 +298,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-102" {
-		t.Fatalf("expected 1 issue AVN-102 for 'LEAK', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-102" {
+		t.Fatalf("expected 1 issue ACME-102 for 'LEAK', got %+v", filtered)
 	}
 
 	// 4. Search query: Status name match ("to do")
@@ -309,8 +309,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-101" {
-		t.Fatalf("expected 1 issue AVN-101 for 'to do', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-101" {
+		t.Fatalf("expected 1 issue ACME-101 for 'to do', got %+v", filtered)
 	}
 
 	// 5. Search query: Key match ("101")
@@ -320,11 +320,11 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-101" {
-		t.Fatalf("expected 1 issue AVN-101 for '101', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-101" {
+		t.Fatalf("expected 1 issue ACME-101 for '101', got %+v", filtered)
 	}
 
-	// 6. Switch to Instance 1 (avono DC)
+	// 6. Switch to Instance 1 (acme DC)
 	view.mu.Lock()
 	view.activeInstIdx = 1
 	view.searchQuery = ""
@@ -333,10 +333,10 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 
 	filtered = view.getFilteredIssues()
 	if len(filtered) != 2 {
-		t.Fatalf("expected 2 issues for avono DC, got %d", len(filtered))
+		t.Fatalf("expected 2 issues for acme DC, got %d", len(filtered))
 	}
-	if filtered[0].Key != "AVN-201" || filtered[1].Key != "AVN-202" {
-		t.Errorf("unexpected issues for avono DC: %+v", filtered)
+	if filtered[0].Key != "ACME-201" || filtered[1].Key != "ACME-202" {
+		t.Errorf("unexpected issues for acme DC: %+v", filtered)
 	}
 
 	// 7. Search on Instance 1 for "postgres"
@@ -346,8 +346,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-201" {
-		t.Fatalf("expected 1 issue AVN-201 for 'postgres', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-201" {
+		t.Fatalf("expected 1 issue ACME-201 for 'postgres', got %+v", filtered)
 	}
 }
 
@@ -590,8 +590,8 @@ func TestAppViewClickAndHoverDetails(t *testing.T) {
 	canvas := &testMockCanvas{}
 
 	clickIssues := []jira.Issue{
-		{Key: "CLK-1", Summary: "Click test 1", InstanceID: "inst-1", Status: jira.Status{Name: "To Do", CategoryKey: "new"}, URL: "https://avono.atlassian.net/browse/CLK-1"},
-		{Key: "CLK-2", Summary: "Click test 2", InstanceID: "inst-2", Status: jira.Status{Name: "Done", CategoryKey: "done"}, URL: "https://avono.atlassian.net/browse/CLK-2"},
+		{Key: "CLK-1", Summary: "Click test 1", InstanceID: "inst-1", Status: jira.Status{Name: "To Do", CategoryKey: "new"}, URL: "https://acme.atlassian.net/browse/CLK-1"},
+		{Key: "CLK-2", Summary: "Click test 2", InstanceID: "inst-2", Status: jira.Status{Name: "Done", CategoryKey: "done"}, URL: "https://acme.atlassian.net/browse/CLK-2"},
 	}
 	view.mu.Lock()
 	view.issues = clickIssues
@@ -1235,29 +1235,29 @@ func TestStatusUTF8RuneSlicing(t *testing.T) {
 
 func TestIsIssueForInstanceIsolation(t *testing.T) {
 	// Scenario from user bug report:
-	// Two instances pointing to the same Jira Cloud host (e.g. https://avono.atlassian.net)
+	// Two instances pointing to the same Jira Cloud host (e.g. https://acme.atlassian.net)
 	// but with different JQL queries and IDs ("inst-3" and "inst-4").
 	inst3 := jira.InstanceConfig{
 		ID:      "inst-3",
 		Name:    "Project Alpha",
-		BaseURL: "https://avono.atlassian.net",
+		BaseURL: "https://acme.atlassian.net",
 	}
 	inst4 := jira.InstanceConfig{
 		ID:      "inst-4",
 		Name:    "Project Beta",
-		BaseURL: "https://avono.atlassian.net",
+		BaseURL: "https://acme.atlassian.net",
 	}
 
 	issueForInst3 := jira.Issue{
 		InstanceID:   "inst-3",
 		InstanceName: "Project Alpha",
-		BaseURL:      "https://avono.atlassian.net",
+		BaseURL:      "https://acme.atlassian.net",
 		Key:          "ALPHA-1",
 	}
 	issueForInst4 := jira.Issue{
 		InstanceID:   "inst-4",
 		InstanceName: "Project Beta",
-		BaseURL:      "https://avono.atlassian.net",
+		BaseURL:      "https://acme.atlassian.net",
 		Key:          "BETA-1",
 	}
 
