@@ -20,7 +20,7 @@ func TestWindowBridgeHelpersAndCollapse(t *testing.T) {
 	SetMobileWebViewVisible(false, 32, 224)
 
 	// Mobile ticket loading
-	LoadMobileTicketView("https://acme.atlassian.net/browse/AVN-101")
+	LoadMobileTicketView("https://acme.atlassian.net/browse/ACME-101")
 	LoadMobileTicketHTML("<html><body><h1>Ticket Details</h1></body></html>", "https://acme.atlassian.net")
 	LoadMobileTicketHTML("<html><body>Empty Base</body></html>", "")
 

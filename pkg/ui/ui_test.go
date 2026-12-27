@@ -227,7 +227,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Lock()
 	view.issues = []jira.Issue{
 		{
-			Key:        "AVN-101",
+			Key:        "ACME-101",
 			Summary:    "Implement OAuth 2.0 PKCE Flow",
 			InstanceID: "inst-1",
 			Status:     jira.Status{Name: "To Do", CategoryKey: "new"},
@@ -237,7 +237,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     true,
 		},
 		{
-			Key:        "AVN-102",
+			Key:        "ACME-102",
 			Summary:    "Fix WebKit Memory Leak on macOS Darwin",
 			InstanceID: "inst-1",
 			Status:     jira.Status{Name: "In Progress", CategoryKey: "indeterminate"},
@@ -247,7 +247,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     false,
 		},
 		{
-			Key:        "AVN-201",
+			Key:        "ACME-201",
 			Summary:    "Migrate Database to PostgreSQL",
 			InstanceID: "inst-2",
 			Status:     jira.Status{Name: "In Review", CategoryKey: "indeterminate"},
@@ -257,7 +257,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 			Pinned:     false,
 		},
 		{
-			Key:        "AVN-202",
+			Key:        "ACME-202",
 			Summary:    "Data Center Rest v2 API Endpoints",
 			InstanceID: "inst-2",
 			Status:     jira.Status{Name: "Done", CategoryKey: "done"},
@@ -271,16 +271,16 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.invalidateFilterCacheLocked()
 	view.mu.Unlock()
 
-	// 1. Initial filtered issues for Instance 0 (acme) -> AVN-101 and AVN-102
+	// 1. Initial filtered issues for Instance 0 (acme) -> ACME-101 and ACME-102
 	filtered := view.getFilteredIssues()
 	if len(filtered) != 2 {
 		t.Fatalf("expected 2 issues for instance 0, got %d", len(filtered))
 	}
-	if filtered[0].Key != "AVN-101" || filtered[1].Key != "AVN-102" {
+	if filtered[0].Key != "ACME-101" || filtered[1].Key != "ACME-102" {
 		t.Errorf("unexpected filtered issues for inst 0: %+v", filtered)
 	}
 
-	// Pinned issue AVN-101 should appear first
+	// Pinned issue ACME-101 should appear first
 	if !filtered[0].Pinned {
 		t.Errorf("expected pinned issue first, got %+v", filtered[0])
 	}
@@ -298,8 +298,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-102" {
-		t.Fatalf("expected 1 issue AVN-102 for 'LEAK', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-102" {
+		t.Fatalf("expected 1 issue ACME-102 for 'LEAK', got %+v", filtered)
 	}
 
 	// 4. Search query: Status name match ("to do")
@@ -309,8 +309,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-101" {
-		t.Fatalf("expected 1 issue AVN-101 for 'to do', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-101" {
+		t.Fatalf("expected 1 issue ACME-101 for 'to do', got %+v", filtered)
 	}
 
 	// 5. Search query: Key match ("101")
@@ -320,8 +320,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-101" {
-		t.Fatalf("expected 1 issue AVN-101 for '101', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-101" {
+		t.Fatalf("expected 1 issue ACME-101 for '101', got %+v", filtered)
 	}
 
 	// 6. Switch to Instance 1 (acme DC)
@@ -335,7 +335,7 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	if len(filtered) != 2 {
 		t.Fatalf("expected 2 issues for acme DC, got %d", len(filtered))
 	}
-	if filtered[0].Key != "AVN-201" || filtered[1].Key != "AVN-202" {
+	if filtered[0].Key != "ACME-201" || filtered[1].Key != "ACME-202" {
 		t.Errorf("unexpected issues for acme DC: %+v", filtered)
 	}
 
@@ -346,8 +346,8 @@ func TestAppViewFilterMemoizationAndInvalidation(t *testing.T) {
 	view.mu.Unlock()
 
 	filtered = view.getFilteredIssues()
-	if len(filtered) != 1 || filtered[0].Key != "AVN-201" {
-		t.Fatalf("expected 1 issue AVN-201 for 'postgres', got %+v", filtered)
+	if len(filtered) != 1 || filtered[0].Key != "ACME-201" {
+		t.Fatalf("expected 1 issue ACME-201 for 'postgres', got %+v", filtered)
 	}
 }
 

@@ -259,7 +259,7 @@ func TestVerifyInstanceConnection(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprintf(w, `{"displayName":"Frank Hess","emailAddress":"you@example.com","name":"fhess"}`)
+		fmt.Fprintf(w, `{"displayName":"Jane Doe","emailAddress":"you@example.com","name":"jdoe"}`)
 	}))
 	defer tsSuccess.Close()
 
@@ -268,8 +268,8 @@ func TestVerifyInstanceConnection(t *testing.T) {
 	if err != nil {
 		t.Fatalf("expected success, got %v", err)
 	}
-	if name != "Frank Hess" {
-		t.Errorf("expected 'Frank Hess', got %q", name)
+	if name != "Jane Doe" {
+		t.Errorf("expected 'Jane Doe', got %q", name)
 	}
 
 	// 2. Fallback to email when DisplayName is missing

@@ -7,7 +7,7 @@ set -e
 
 APP_NAME="jira-quick-access"
 APP_DISPLAY_NAME="Jira Quick Access"
-BUNDLE_ID="com.avono.jira-quick-access"
+BUNDLE_ID="de.diver80.jira-quick-access"
 VERSION="${VERSION:-1.3.3}"
 BUILD_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS="-s -w -X main.version=${VERSION} -X main.buildTime=${BUILD_TIME}"
@@ -309,8 +309,9 @@ cask "jira-quick-access" do
   app "Jira Quick Access.app"
 
   zap trash: [
-    "~/.jira-quick-access.json",
-    "~/Library/Preferences/com.avono.jira-quick-access.plist",
+    "~/.jira-quick-access",
+    "~/Library/Preferences/de.diver80.jira-quick-access.plist",
+    "~/Library/Preferences/com.avono.jira-quick-access.plist", # bundle ID up to v1.3.x
   ]
 
   caveats <<~EOS

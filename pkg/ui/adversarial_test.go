@@ -77,7 +77,7 @@ func TestAppViewMultiInstanceSettingsInteractions(t *testing.T) {
 				BaseURL:  "https://jira.example.com",
 				Email:    "you@example.com",
 				APIToken: "token-dc",
-				JQLQuery: "project = AVN",
+				JQLQuery: "project = ACME",
 			},
 		},
 	}

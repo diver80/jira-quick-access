@@ -117,7 +117,7 @@ func BenchmarkConfigSaveLoad(b *testing.B) {
 		APIToken:     "token1",
 		PollInterval: 300,
 		BranchPrefix: "feature/",
-		PinnedKeys:   []string{"AVN-1", "AVN-2", "SBX-3"},
+		PinnedKeys:   []string{"ACME-1", "ACME-2", "SBX-3"},
 		DemoMode:     false,
 		DebugMode:    true,
 	}

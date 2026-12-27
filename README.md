@@ -4,9 +4,9 @@ Jira tickets that live at the edge of your screen. A high-performance native des
 
 No dock clutter, no window to manage. Slide the pointer to the right edge and the deck fans out.
 
-📥 **[Release history & downloads (Confluence)](https://github.com/diver80/jira-quick-access/releases)**
+📥 **Download:** the [latest release on GitHub](https://github.com/diver80/jira-quick-access/releases/latest), or with Homebrew: `brew install --cask diver80/tap/jira-quick-access` (details in [How to Install](#-how-to-install--launch-on-macos)). Open source under the [MIT License](LICENSE).
 
-Current source version: **1.3.3**. Build outputs are generated locally under `dist/` and are not committed to Git. See Confluence for binary publication status.
+Current source version: **1.3.3**. Build outputs are generated locally under `dist/` and are not committed to Git; release binaries and the release history are on [GitHub Releases](https://github.com/diver80/jira-quick-access/releases).
 
 > [!NOTE]
 > **Platform Support**: Currently, **only the macOS (Darwin) version is actively tested and verified** (with native Cocoa edge docking, Retina multi-resolution icons, and embedded WebKit). Windows and Linux builds are experimental cross-compilations and not yet thoroughly tested. On Windows and Linux, tickets open in the default browser (no embedded ticket view), the fan closes after 8 seconds without pointer movement, and the global hotkey, notifications, launch at login and always-on-top/auto-hide are not available.
