@@ -4,7 +4,7 @@ Jira tickets that live at the edge of your screen. A native desktop companion fo
 
 No dock clutter, no window to manage. Slide the pointer to the edge of the screen and the deck fans out.
 
-🌐 **Website:** [diver80.github.io/jira-quick-access](https://diver80.github.io/jira-quick-access/) (English and German).
+🌐 **Website:** [frankhess.de/jira-quick-access](https://frankhess.de/jira-quick-access/) (English and German).
 
 📥 **Download:** the [latest release on GitHub](https://github.com/diver80/jira-quick-access/releases/latest), or with Homebrew: `brew install --cask diver80/tap/jira-quick-access` (details in [How to Install](#-how-to-install--launch-on-macos)). Open source under the [MIT License](LICENSE). What changed between versions: [CHANGELOG.md](CHANGELOG.md).
 

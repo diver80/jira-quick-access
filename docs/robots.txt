@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diver80.github.io/jira-quick-access/sitemap.xml
+Sitemap: https://frankhess.de/jira-quick-access/sitemap.xml
